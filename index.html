@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="port" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Brauzerda ishlaydigan mini-o‘yinlar va ijodiy studiya: Rasm Chizish Studiyasi, Xotira Matritsasi, Tosh-Qaychi-Qog‘oz va Taktik X-O Bot." />
+    <meta property="og:title" content="MARRA — Brauzer Mini-O‘yinlar Arenasi" />
+    <meta property="og:description" content="Chizish studiyasi, Tosh-Qaychi-Qog‘oz, Xotira kartalari, X-O Bot va o‘yin do‘koni savati." />
+    <meta property="og:type" content="website" />
+    <meta property="og:images" content="./images/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" type="img" href="./images/logo.webp">
+    <title>MARRA — Brauzer Mini-O‘yinlar Arenasi va O‘yin Do‘koni</title>
+  </head>
+  <body>
+    <div id="loader" class="arcade-preloader">
+      <div class="preloader-grid"></div>
+      <div class="preloader-box">
+        <svg Box="0 0 260 190" fill="none" class="preloader-svg" aria-hidden="true">
+          <circle cx="130" cy="95" r="78" stroke="rgba(244, 180, 26, 0.25)" stroke-width="1.2" stroke-dasharray="6 5" class="spin-ring" />
+          <polygon points="130,24 196,60 196,130 130,166 64,130 64,60" stroke="#F4B41A" stroke-width="1.6" fill="#0B1613" class="draw-hex" />
+          <rect x="86" y="72" width="88" height="46" rx="10" stroke="#F7F8F6" stroke-width="2" fill="#13221E" />
+          <path d="M108 86v18M99 95h18" stroke="#FF5A26" stroke-width="3" stroke-linecap="round" />
+          <circle cx="150" cy="90" r="4" fill="#F4B41A" class="blink-dot" />
+          <circle cx="160" cy="100" r="4" fill="#FF5A26" class="blink-dot" />
+        </svg>
+        <div class="font-display preloader-title">MARRA</div>
+        <p id="loaderStage" class="preloader-msg">O‘yin arenasi va chizish studiyasi yuklanmoqda...</p>
+        <div class="loader-bar-row">
+          <div class="loader-rail"><div id="loaderBar" class="loader-fill"></div></div>
+          <span id="loaderPct" class="font-mono loader-pct">0%</span>
+        </div>
+        <button id="skipLoaderBtn" type="button" class="loader-skip-btn">Darhol o‘ynash</button>
+      </div>
+    </div>
+
+    <div id="scrollTrack" class="scroll-progress"></div>
+
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a href="#sahna" class="brand-link">
+          <img style="width: 50px;" src="./images/logo.webp" alt="">
+          <span class="font-display brand-text">MARRA</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#arena">O‘yin Arenasi</a>
+          <a href="#qoidalar">Qoidalar</a>
+          <a href="#katalog">Katalog</a>
+          <a href="#turnir">Turnir</a>
+          <a href="#dokon">Do‘kon</a>
+        </nav>
+
+        <button id="openCartBtn" type="button" class="basket-btn">
+          <span><i class="fa-solid fa-basket-shopping"></i> Savat</span>
+          <span id="cartBadge" class="font-mono basket-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="sahna" class="hero-arcade">
+        <div class="shell hero-grid">
+          <div class="hero-left">
+            <div class="hero-kicker-line">
+              <span>Brauzer Mini-O‘yinlari</span>
+              <span aria-hidden="true">·</span>
+              <span>O‘rnatish talab etilmaydi</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-mono">4 ta jonli rejim</span>
+            </div>
+
+            <h1 class="font-display hero-title">Brauzeringizda darhol ishlaydigan ijodiy va taktik o‘yinlar.</h1>
+
+            <p class="hero-desc">
+              Hech qanday dastursiz Chizish Studiyasi, Xotira Kartalari, Tosh–Qaychi–Qog‘oz va Aqlli Botga qarshi bellashing. Tangalar yig‘ing va do‘kondan skinlar oling.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#arena" class="btn-coral">
+                <span>Arenada o‘ynash</span>
+                <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="#dokon" class="btn-felt-outline">O‘yin Do‘koniga o‘tish</a>
+            </div>
+
+            <div class="player-stat-row">
+              <div class="pstat-card">
+                <svg Box="0 0 24 24" fill="none" stroke="#F4B41A" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a2 2 0 0 1 0 5h-4"/></svg>
+                <div>
+                  <span>Yig‘ilgan tangalar</span>
+                  <strong id="heroCoinsVal" class="font-mono">120 tanga</strong>
+                </div>
+              </div>
+              <div class="pstat-card">
+                <svg Box="0 0 24 24" fill="none" stroke="#FF5A26" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M12 14v5M8 20h8"/></svg>
+                <div>
+                  <span>O‘ynalgan partiyalar</span>
+                  <strong id="heroGamesVal" class="font-mono">0 ta o‘yin</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <img src="images/game_hero_arcade_desk_1795617218814.jpg" referrerpolicy="no-referrer" alt="Marra stol usti arkada pulti va o‘yin maydoni" />
+            <div class="hero-overlay"></div>
+            <div class="hero-console-bar">
+              <div>
+                <span class="font-mono hc-tag">Jonli Brauzer Dvigateli</span>
+                <h2 class="font-display hc-head">Chizish studiyasi va taktik o‘yinlar to‘plami</h2>
+              </div>
+              <button id="heroQuickPlayBtn" type="button" class="hc-launch-btn">Chizish Studiyasini ochish</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-strip">
+          <div class="shell strip-4">
+            <div class="strip-cell">
+              <span>Ilova va o‘yinlar</span>
+              <strong class="font-mono">Chizish · Xotira · T-Q-Q · X-O</strong>
+            </div>
+            <div class="strip-cell">
+              <span>Ovoz tizimi</span>
+              <strong class="font-mono">Web Audio sintezlangan effekt</strong>
+            </div>
+            <div class="strip-cell">
+              <span>Rekordlar</span>
+              <strong class="font-mono">Brauzer xotirasida saqlanadi</strong>
+            </div>
+            <div class="strip-cell">
+              <span>Do‘kon promo-kodi</span>
+              <strong class="font-mono">MARRA20 (-20% chegirma)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="arena" class="sec-arena">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow">01. Jonli O‘yin Arenasi</p>
+              <h2 class="font-display sec-title">O‘yinni tanlang va hoziroq boshlang</h2>
+            </div>
+
+            <div class="arena-hud-tools">
+              <div class="coin-pill-plain font-mono">
+                <svg Box="0 0 24 24" fill="none" stroke="#F4B41A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
+                <span id="arenaCoinsLabel">120 tanga</span>
+              </div>
+              <button id="soundToggleBtn" type="button" class="sound-btn">
+                <svg id="soundIconOn" Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+                <svg id="soundIconOff" class="hidden" Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M21 9l-6 6M15 9l6 6"/></svg>
+                <span id="soundLabel">Ovoz yoqilgan</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="arenaGameTabs" class="game-tabs-bar"></div>
+
+          <div class="arena-frame">
+            <div id="panelDraw" class="game-stage">
+              <div class="stage-sidebar">
+                <div>
+                  <span class="font-mono stage-tag">Ijod · Canvas Studiya</span>
+                  <h3 class="font-display stage-name">Chizish Studiyasi</h3>
+                  <p class="stage-help">Rang va qalinlikni tanlab erkin rasm chizing. Saqlash tugmasi orqali PNG yuklab olib +15 tanga yuting.</p>
+                </div>
+
+                <div>
+                  <div class="tool-label">Ranglar palitrasi</div>
+                  <div id="drawSwatches" class="swatch-row"></div>
+                </div>
+
+                <div class="speed-group">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                    <label for="brushSizeRange" style="margin:0;">Qalam qalinligi</label>
+                    <strong id="brushSizeVal" class="font-mono" style="color:var(--gold);">6 px</strong>
+                  </div>
+                  <input id="brushSizeRange" type="range" min="2" max="28" value="6" class="range-arcade" />
+                </div>
+
+                <div class="draw-tool-grid">
+                  <button type="button" class="tool-btn active" data-dtool="pen">
+                    <span><i class="fa-solid fa-pen"></i> Qalam</span>
+                  </button>
+                  <button type="button" class="tool-btn" data-dtool="eraser">
+                    <span><i class="fa-solid fa-eraser"></i> O‘chirgich</span>
+                  </button>
+                  <button id="drawBgBtn" type="button" class="tool-btn">
+                    <span>Fon: To‘q</span>
+                  </button>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button id="drawClearBtn" type="button" class="btn-felt-outline" style="min-height:42px;"><i class="fa-solid fa-trash"></i> clear</button>
+                  <button id="drawSaveBtn" type="button" class="btn-coral" style="min-height:42px;"><i class="fa-solid fa-download"></i> Downloads</button>
+                </div>
+              </div>
+
+              <div class="canvas-wrap">
+                <canvas id="drawCanvas" width="620" height="440"></canvas>
+              </div>
+            </div>
+
+            <div id="panelMemory" class="game-stage hidden">
+              <div class="stage-sidebar">
+                <div>
+                  <span class="font-mono stage-tag">Boshqotirma · 4×4 SVG</span>
+                  <h3 class="font-display stage-name">Xotira Matritsasi</h3>
+                  <p class="stage-help">Bir xil 8 juft geometrik belgini eng kam urinishda toping. Har bir g‘alaba +40 Marra tangasi keltiradi.</p>
+                </div>
+
+                <div class="hud-stats-grid">
+                  <div class="hud-box"><span>Urinishlar</span><strong id="memMoves" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Juftliklar</span><strong id="memPairs" class="font-mono">0 / 8</strong></div>
+                  <div class="hud-box"><span>Vaqt</span><strong id="memTime" class="font-mono">0 s</strong></div>
+                  <div class="hud-box"><span>Rekord</span><strong id="memBest" class="font-mono">—</strong></div>
+                </div>
+
+                <button id="memRestartBtn" type="button" class="btn-coral w-full">Kartalarni aralashtirish</button>
+              </div>
+
+              <div class="board-stage-right">
+                <div id="memoryGrid" class="memory-grid"></div>
+                <div id="memoryWinBanner" class="win-banner hidden">
+                  <strong class="font-display">Ajoyib xotira! Barcha juftliklar topildi.</strong>
+                  <span id="memoryWinInfo" class="font-mono"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="panelRps" class="game-stage hidden">
+              <div class="stage-sidebar">
+                <div>
+                  <span class="font-mono stage-tag">Duel · 1v1 Bot</span>
+                  <h3 class="font-display stage-name">Tosh – Qaychi – Qog‘oz</h3>
+                  <p class="stage-help">Uchta belgidan birini tanlang va bot bilan bellashing. Har bir g‘alaba +20, durang +5 tanga beradi.</p>
+                </div>
+
+                <div class="hud-stats-grid">
+                  <div class="hud-box"><span>Siz</span><strong id="rpsWins" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Bot</span><strong id="rpsLosses" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Durang</span><strong id="rpsDraws" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Seriya</span><strong id="rpsStreak" class="font-mono">0</strong></div>
+                </div>
+
+                <button id="rpsResetBtn" type="button" class="btn-felt-outline w-full">Hisobni nolga tushirish</button>
+              </div>
+
+              <div class="board-stage-right">
+                <div class="rps-stage">
+                  <div class="rps-duel-row">
+                    <div class="rps-fighter">
+                      <span class="font-mono">SIZNING TANLOV</span>
+                      <div id="rpsPlayerBox" class="rps-token-slot">?</div>
+                    </div>
+                    <div class="rps-vs font-display">VS</div>
+                    <div class="rps-fighter">
+                      <span class="font-mono">BOT TANLOVI</span>
+                      <div id="rpsBotBox" class="rps-token-slot">?</div>
+                    </div>
+                  </div>
+
+                  <p id="rpsVerdict" class="font-display rps-verdict">Boshlash uchun pastdan belgini tanlang</p>
+
+                  <div id="rpsControls" class="rps-controls"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="panelXo" class="game-stage hidden">
+              <div class="stage-sidebar">
+                <div>
+                  <span class="font-mono stage-tag">Strategiya · Sun’iy Intellekt</span>
+                  <h3 class="font-display stage-name">Tik tak toe X–O Bot</h3>
+                  <p class="stage-help">Siz to‘q sariq X bilan birinchi yurasiz. Bot 400 ms ichida avtomatik javob qaytaradi.</p>
+                </div>
+
+                <div class="speed-group">
+                  <label for="xoDiffSelect">Bot darajasi</label>
+                  <select id="xoDiffSelect" class="arcade-select">
+                    <option value="casual">Oddiy Bot</option>
+                    <option value="master" selected>Usta Strateg (Minimax)</option>
+                  </select>
+                </div>
+
+                <div class="hud-stats-grid">
+                  <div class="hud-box"><span>G‘alaba</span><strong id="xoWins" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Durang</span><strong id="xoDraws" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Bot</span><strong id="xoLosses" class="font-mono">0</strong></div>
+                  <div class="hud-box"><span>Holat</span><strong id="xoStatus" class="font-mono">Sizning navbat</strong></div>
+                </div>
+
+                <button id="xoResetBtn" type="button" class="btn-coral w-full">Yangi partiya boshlash</button>
+              </div>
+
+              <div class="board-stage-right">
+                <div id="xoBoard" class="xo-board"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arena-reward-strip">
+            <div class="reward-cell">
+              <span class="font-mono">Chizish Studiyasi</span>
+              <strong>PNG saqlash = +15 tanga</strong>
+            </div>
+            <div class="reward-cell">
+              <span class="font-mono">Xotira Matritsasi</span>
+              <strong>8 juftni topish = +40 tanga</strong>
+            </div>
+            <div class="reward-cell">
+              <span class="font-mono">Tosh – Qaychi – Qog‘oz</span>
+              <strong>Botni yengish = +20 tanga</strong>
+            </div>
+            <div class="reward-cell">
+              <span class="font-mono">Taktik X–O Bot</span>
+              <strong>Strategik g‘alaba = +25 tanga</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qoidalar" class="sec-deep-felt">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow">02. Qoidalar va Tanga Tizimi</p>
+              <h2 class="font-display sec-title">Har bir o‘yin qanday ishlaydi va tangalar qanday chegirmaga aylanadi</h2>
+            </div>
+            <a href="#arena" class="btn-felt-outline">Hozir sinab ko‘rish</a>
+          </div>
+
+          <div class="rules-split">
+            <div class="economy-card">
+              <svg Box="0 0 320 170" fill="none" class="economy-svg" aria-hidden="true">
+                <rect x="10" y="16" width="300" height="138" stroke="rgba(244,180,26,0.28)" stroke-width="1.2" fill="#0B1613" />
+                <circle cx="72" cy="85" r="34" stroke="#F4B41A" stroke-width="2" />
+                <path d="M72 64v42M62 74h14a8 8 0 0 1 0 16H62" stroke="#F4B41A" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M126 85h68" stroke="#FF5A26" stroke-width="2" stroke-dasharray="5 4" />
+                <polygon points="196,79 208,85 196,91" fill="#FF5A26" />
+                <rect x="220" y="51" width="68" height="68" stroke="#F7F8F6" stroke-width="1.8" fill="#13221E" />
+                <path d="M236 74h36M236 86h26M236 98h18" stroke="#FF5A26" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <div class="economy-body">
+                <span class="font-mono stage-tag">Tanga Iqtisodiyoti</span>
+                <h3 class="font-display">100 tanga = 5 000 so‘m chegirma</h3>
+                <p>Arenadagi har bir g‘alaba va saqlangan rasm sizning shaxsiy hisobingizga tanga yozadi. Savatda xarid qilayotganda yig‘ilgan tangalarni 30 000 so‘mgacha chegirma sifatida ishlatishingiz mumkin. Bundan tashqari, MARRA20 promo-kodi umumiy summadan 20% chegiradi.</p>
+                <div class="economy-metrics">
+                  <div>
+                    <span>Konversiya kursi</span>
+                    <strong class="font-mono">100 tanga = 5 000 so‘m</strong>
+                  </div>
+                  <div>
+                    <span>Maksimal tanga limiti</span>
+                    <strong class="font-mono">30 000 so‘m / buyurtma</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rules-list-grid">
+              <article class="rule-item">
+                <div class="rule-head">
+                  <span class="font-mono">01 · Ijod</span>
+                  <button type="button" class="rule-go-btn" data-launch="draw" onclick="document.getElementById('arena').scrollInto({behavior:'smooth'})">Ochish</button>
+                </div>
+                <h3 class="font-display">Chizish Studiyasi qoidalari</h3>
+                <p>6 xil rang palitrasi, 2–28 px qalinlik, o‘chirgich va 25 qadamgacha orqaga qaytarish imkoniyati mavjud. Fon rangini to‘q yoki oq holatga o‘tkazib, rasmni PNG formatda yuklab olganingizda darhol +15 tanga beriladi.</p>
+              </article>
+
+              <article class="rule-item">
+                <div class="rule-head">
+                  <span class="font-mono">02 · Boshqotirma</span>
+                  <button type="button" class="rule-go-btn" data-launch="memory" onclick="document.getElementById('arena').scrollInto({behavior:'smooth'})">Ochish</button>
+                </div>
+                <h3 class="font-display">Xotira Matritsasi qoidalari</h3>
+                <p>16 ta karta ostida 8 juft geometrik SVG belgi yashiringan. Birinchi kartani ochganingizdan taymer ishga tushadi. Barcha juftlarni topib +40 tanga oling va eng kam urinish rekordingizni yangilang.</p>
+              </article>
+
+              <article class="rule-item">
+                <div class="rule-head">
+                  <span class="font-mono">03 · Duel</span>
+                  <button type="button" class="rule-go-btn" data-launch="rps" onclick="document.getElementById('arena').scrollInto({behavior:'smooth'})">Ochish</button>
+                </div>
+                <h3 class="font-display">Tosh – Qaychi – Qog‘oz qoidalari</h3>
+                <p>Tosh qaychini sindiradi, qaychi qog‘ozni kesadi, qog‘oz toshni o‘raydi. Bot bilan tezkor duelda har bir g‘alaba +20 tanga va g‘alaba seriyasini, durang esa +5 tanga keltiradi.</p>
+              </article>
+
+              <article class="rule-item">
+                <div class="rule-head">
+                  <span class="font-mono">04 · Strategiya</span>
+                  <button type="button" class="rule-go-btn" data-launch="xo" onclick="document.getElementById('arena').scrollInto({behavior:'smooth'})">Ochish</button>
+                </div>
+                <h3 class="font-display">Taktik X–O Bot qoidalari</h3>
+                <p>3×3 maydonda gorizontal, vertikal yoki diagonal bo‘yicha 3 ta X belgisini birinchi tering. Usta Strateg darajasi g‘alaba yo‘llarini to‘sadi, ammo aqlli kombinatsiya bilan uni mag‘lub etish mumkin (+25 tanga).</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="katalog" class="sec-light">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow eyebrow-dark">03. Mini-O‘yinlar Katalogi</p>
+              <h2 class="font-display sec-title title-dark">Janrlar bo‘yicha saralang va rekordlarni solishtiring</h2>
+            </div>
+
+            <div class="catalog-tools">
+              <div id="catalogCatTabs" class="cat-filter-row"></div>
+              <div class="search-box">
+                <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+                <input id="catalogSearch" type="text" placeholder="O‘yin qidirish..." class="light-input" />
+              </div>
+            </div>
+          </div>
+
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </div>
+      </section>
+
+      <section id="turnir" class="sec-surface">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow eyebrow-dark">04. Haftalik MARRA Ligasi</p>
+              <h2 class="font-display sec-title title-dark">Uch bosqichli turnir va jami 1 500 ta bonus tanga jamg‘armasi</h2>
+            </div>
+            <button id="joinLeagueBtn" type="button" class="btn-coral">Turnirga bepul ro‘yxatdan o‘tish</button>
+          </div>
+
+          <div class="league-grid">
+            <article class="league-card">
+              <span class="font-mono league-step">01-BOSQICH · DUSHANBA – CHORSHANBA</span>
+              <h3 class="font-display">Xotira va Chizish Saralashi</h3>
+              <p>Xotira Matritsasini 14 ta urinishdan kam ko‘rsatkichda yakunlang yoki Chizish Studiyasida kamida 3 ta rasmni PNG qilib saqlang.</p>
+              <div class="league-prize">
+                <span>Saralash bonusi</span>
+                <strong class="font-mono">+250 tanga · Oltin nishon</strong>
+              </div>
+            </article>
+
+            <article class="league-card">
+              <span class="font-mono league-step">02-BOSQICH · PAYSHANBA – JUMA</span>
+              <h3 class="font-display">Tosh – Qaychi – Qog‘oz Duellari</h3>
+              <p>Ketma-ket 4 ta duel seriyasini yig‘ib, yarim final jadvaliga chiqing. Natijalar brauzer xotirasida avtomatik qayd etiladi.</p>
+              <div class="league-prize">
+                <span>Yarim final mukofoti</span>
+                <strong class="font-mono">+450 tanga · 8-Bit Audio</strong>
+              </div>
+            </article>
+
+            <article class="league-card">
+              <span class="font-mono league-step">03-BOSQICH · SHANBA – YAKSHANBA</span>
+              <h3 class="font-display">Tik tak toe X–O Usta Finali</h3>
+              <p>Usta Strateg darajasidagi botga qarshi 5 ta g‘alaba to‘plang va hafta chempioni maqomi bilan to‘liq Pro to‘plamini qo‘lga kiriting.</p>
+              <div class="league-prize">
+                <span>Bosh sovrin</span>
+                <strong class="font-mono">+800 tanga · Pro To‘plam</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="dokon" class="sec-light">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow eyebrow-dark">05. O‘yin Do‘koni va VIP Paslar</p>
+              <h2 class="font-display sec-title title-dark">Skinlar, qalam paketlari va turnir chiptalarini savatga qo‘shing</h2>
+            </div>
+            <div id="shopFilterTabs" class="cat-filter-row"></div>
+          </div>
+
+          <div id="shopGrid" class="shop-grid"></div>
+        </div>
+      </section>
+
+      <section id="rekordlar" class="sec-surface">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow eyebrow-dark">06. Haftalik Rekordlar va Fikrlar</p>
+              <h2 class="font-display sec-title title-dark">Arena yetakchilari jadvali va o‘yinchilar taassurotlari</h2>
+            </div>
+            <button id="clearScoresBtn" type="button" class="btn-outline-dark">Shaxsiy rekordlarni tozalash</button>
+          </div>
+
+          <div id="leaderboardTable" class="leaderboard-box"></div>
+
+          <div class="res-grid">
+            <article class="re-card">
+              <p class="re-quote">“Tanaffus paytida hech narsa yuklamasdan Xotira Matritsasini o‘ynayman. Ikki kunda 320 tanga yig‘ib, do‘kondan karta kolleksiyasini chegirma bilan oldim.”</p>
+              <div class="re-author">
+                <strong>Jasurbek Karimov</strong>
+                <span>Frontend dasturchi · Toshkent</span>
+              </div>
+            </article>
+            <article class="re-card">
+              <p class="re-quote">“Chizish Studiyasi planshetda ham, kompyuterda ham juda silliq ishlaydi. O‘g‘lim bilan chizgan eskizlarni PNG qilib saqlab qo‘yamiz, har safar tanga qo‘shiladi.”</p>
+              <div class="re-author">
+                <strong>Dilnoza Tursunova</strong>
+                <span>Grafik dizayner · Samarqand</span>
+              </div>
+            </article>
+            <article class="re-card">
+              <p class="re-quote">“Taktik X–O Botning Usta darajasi rostdan ham xatolarni kechirmaydi. Tosh–Qaychi–Qog‘oz duellaridagi ovoz effektlari esa o‘yinga alohida zavq beradi.”</p>
+              <div class="re-author">
+                <strong>Otabek Abdullayev</strong>
+                <span>Talaba · Buxoro</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="savollar" class="sec-arena">
+        <div class="shell">
+          <div class="sec-top">
+            <div>
+              <p class="sec-eyebrow">07. Ko‘p So‘raladigan Savollar va Takliflar</p>
+              <h2 class="font-display sec-title">Yordam markazi hamda yangi mini-o‘yin buyurtmasi</h2>
+            </div>
+          </div>
+
+          <div class="faq-split">
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>
+                  <span>O‘yinlarni o‘ynash uchun ro‘yxatdan o‘tish shartmi?</span>
+                  <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <p>Yo‘q, barcha 4 ta mini-o‘yin va Chizish Studiyasi sahifani ochishingiz bilan ishlaydi. Rekordlaringiz va tangalaringiz brauzeringiz xotirasida xavfsiz saqlanadi.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Yig‘ilgan tangalar do‘konda qanday ishlatiladi?</span>
+                  <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <p>Savatni ochib, “Tangalardan chegirma olish” belgisini yoqing. Har 100 ta tanga buyurtmangizdan 5 000 so‘m (maksimal 30 000 so‘mgacha) chegirma beradi.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>MARRA20 promo-kodini tanga chegirmasi bilan qo‘shish mumkinmi?</span>
+                  <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <p>Ha, avval MARRA20 promo-kodini qo‘llab -20% chegirma olasiz, so‘ng yig‘ilgan tangalaringizni ham qo‘shimcha chegirma sifatida ayirib tashlashingiz mumkin.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Chizish Studiyasida yaratilgan rasmlar qayerga saqlanadi?</span>
+                  <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <p>“PNG Saqlash” tugmasini bosganingizda rasm to‘g‘ridan-to‘g‘ri qurilmangizdagi Yuklamalar (Downloads) papkasiga tiniq PNG fayl bo‘lib tushadi.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Ovoz effektlarini o‘chirib qo‘yish mumkinmi?</span>
+                  <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <p>Albatta. O‘yin Arenasi yuqorisidagi “Ovoz yoqilgan” tugmasini bir marta bosib, barcha sintezlangan ovozlarni darhol o‘chirib qo‘yishingiz mumkin.</p>
+              </details>
+            </div>
+
+            <form id="ideaForm" class="idea-form-card">
+              <span class="font-mono stage-tag">Hamjamiyat Taklifi</span>
+              <h3 class="font-display">Keyingi mini-o‘yinni siz tanlang</h3>
+              <p class="stage-help">Platformaga qaysi yangi brauzer o‘yini qo‘shilishini xohlaysiz? G‘oyangizni yozib qoldiring, eng yaxshi taklif muallifiga +100 bonus tanga taqdim etiladi.</p>
+
+              <div class="idea-fields">
+                <label for="ideaAuthor">Ismingiz yoki taxallusingiz</label>
+                <input id="ideaAuthor" type="text" required placeholder="Masalan: AzizbekPro" class="felt-input" />
+
+                <label for="ideaGenre">Yo‘nalish</label>
+                <select id="ideaGenre" class="arcade-select">
+                  <option value="Boshqotirma">Boshqotirma (Sudoku, 2048)</option>
+                  <option value="Strategiya">Strategiya (Shashka, Shaxmat)</option>
+                  <option value="Tezkor">Tezkor Reaksiya va Arkada</option>
+                  <option value="Ijod">Ijodiy Studiya (Piksel Art)</option>
+                </select>
+
+                <label for="ideaText">O‘yin haqida qisqacha g‘oya</label>
+                <textarea id="ideaText" rows="3" required placeholder="Qanday mexanika va qoidalar bo‘lishini yozing..." class="felt-input felt-textarea"></textarea>
+
+                <button type="submit" class="btn-coral w-full">Taklifni yuborish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="arcade-footer">
+      <div class="shell">
+        <div class="footer-columns">
+          <div>
+            <a href="#sahna" class="brand-link">
+              <svg Box="0 0 46 46" fill="none" class="brand-crest" aria-hidden="true">
+                <polygon points="23,3 41,13 41,33 23,43 5,33 5,13" fill="#13221E" stroke="#F4B41A" stroke-width="1.6" />
+                <rect x="12" y="15" width="22" height="16" rx="4" stroke="#F7F8F6" stroke-width="1.6" />
+                <path d="M18 19v8M14 23h8" stroke="#FF5A26" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="28" cy="21" r="1.8" fill="#F4B41A" />
+                <circle cx="30.5" cy="25" r="1.8" fill="#FF5A26" />
+              </svg>
+              <span class="font-display brand-text" style="color:#F7F8F6;">MARRA</span>
+            </a>
+            <p class="f-about">
+              Brauzerda hech qanday o‘rnatishsiz ishlovchi chizish studiyasi, xotira, duel va strategik mini-o‘yinlar portali.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="f-head">Mini-O‘yinlar</h4>
+            <ul class="f-list">
+              <li><a href="#arena" data-launch="draw">Chizish Studiyasi</a></li>
+              <li><a href="#arena" data-launch="memory">Xotira Matritsasi</a></li>
+              <li><a href="#arena" data-launch="rps">Tosh – Qaychi – Qog‘oz</a></li>
+              <li><a href="#arena" data-launch="xo">Taktik X–O Bot</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="f-head">Do‘kon va Turnir</h4>
+            <ul class="f-list">
+              <li><a href="#dokon">Qalam va Skin Paketlari</a></li>
+              <li><a href="#dokon">8-bit Ovoz Paketlari</a></li>
+              <li><a href="#dokon">Haftalik Liga Chiptasi</a></li>
+              <li><a href="#rekordlar">Yetakchilar Jadvali</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="f-head">Aloqa Markazi</h4>
+            <div class="f-contact">
+              <p>Toshkent · Chilonzor 19</p>
+              <p class="font-mono">aloqa@marraarcade.uz</p>
+              <p class="font-mono">+998 71 205 60 60</p>
+              <p class="font-mono">Promo-kod: MARRA20</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="f-copy">© 2026 MARRA Arcade. Barcha o‘yinlar bepul va brauzerda ishlaydi.</p>
+          <div class="f-btns">
+            <button id="replayLoaderBtn" type="button" class="f-action-btn">
+              <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Loadingni ko‘rish</span>
+            </button>
+            <button id="scrollTopBtn" type="button" class="f-action-btn">
+              <span>Yuqoriga</span>
+              <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="cartDrawer" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-label="O‘yin do‘koni savati">
+      <aside class="drawer-sheet">
+        <div class="drawer-head">
+          <div>
+            <h3 class="font-display" style="font-size:26px;line-height:1;">O‘yin Savati</h3>
+            <p style="font-size:12px;color:var(--ink-muted);">Skinlar, ovoz paketlari va turnir chiptalari</p>
+          </div>
+          <button id="closeCartBtn" type="button" class="close-btn" aria-label="Savatni yopish">
+            <svg Box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div id="cartBody" class="drawer-scroll"></div>
+
+        <form id="checkoutForm" class="drawer-footer hidden">
+          <div class="promo-line">
+            <input id="promoInput" type="text" placeholder="Promo-kod: MARRA20" class="light-input font-mono" style="flex:1;padding-left:12px;" />
+            <button id="applyPromoBtn" type="button" class="btn-outline-dark">Qo‘llash</button>
+          </div>
+
+          <label class="coin-redeem-line">
+            <input id="useCoinsChk" type="checkbox" />
+            <span id="useCoinsText">Yig‘ilgan tangalardan chegirma olish</span>
+          </label>
+
+          <div id="cartTotals" class="totals-box"></div>
+
+          <input id="chkGamer" type="text" required placeholder="O‘yinchi taxallusi (masalan: SardorPro)" class="light-input" style="padding-left:12px;width:100%;" />
+          <input id="chkEmail" type="email" required placeholder="Elektron pochta (kod yuborish uchun)" class="light-input" style="padding-left:12px;width:100%;" />
+          <button type="submit" class="btn-coral w-full">To‘plamni faollashtirish</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="toastMsg" class="toast-banner hidden"></div>
+
+    <script defer src="main.js"></script>
+  </body>
+</html>
